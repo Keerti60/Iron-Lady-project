@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Lady - Learner Management System</title>
+    <meta name="description" content="Internal management system for Iron Lady programs and learners">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <h1 class="logo">IRON LADY</h1>
+            <p class="logo-subtitle">Admin Portal</p>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            
+            <a href="#learners" class="nav-item" data-page="learners">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13M16 3.13C16.8604 3.3503 17.623 3.8507 18.1676 4.55231C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Learners</span>
+            </a>
+            
+            <a href="#enrollments" class="nav-item" data-page="enrollments">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M22 10V15C22 20 20 22 15 22H9C4 22 2 20 2 15V9C2 4 4 2 9 2H14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 10H18C15 10 14 9 14 6V2L22 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Enrollments</span>
+            </a>
+            
+            <a href="#reports" class="nav-item" data-page="reports">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 3V21H21M7 16L12 11L16 15L21 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Reports</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">👩‍💼</div>
+                <div class="user-info">
+                    <p class="user-name">Admin User</p>
+                    <p class="user-role">Administrator</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active">
+            <header class="page-header">
+                <div>
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Welcome back! Here's your overview</p>
+                </div>
+                <button class="btn-primary" id="quickEnrollBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Quick Enroll
+                </button>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #6B46C1 0%, #9F7AEA 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Total Learners</p>
+                        <h2 class="stat-value" id="totalLearners">0</h2>
+                        <p class="stat-change positive">+12% this month</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M22 10V15C22 20 20 22 15 22H9C4 22 2 20 2 15V9C2 4 4 2 9 2H14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Active Enrollments</p>
+                        <h2 class="stat-value" id="activeEnrollments">0</h2>
+                        <p class="stat-change positive">+8% this month</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #48BB78 0%, #68D391 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2V22M17 5H9.5C8.57174 5 7.6815 5.36875 7.02513 6.02513C6.36875 6.6815 6 7.57174 6 8.5C6 9.42826 6.36875 10.3185 7.02513 10.9749C7.6815 11.6313 8.57174 12 9.5 12H14.5C15.4283 12 16.3185 12.3687 16.9749 13.0251C17.6313 13.6815 18 14.5717 18 15.5C18 16.4283 17.6313 17.3185 16.9749 17.9749C16.3185 18.6313 15.4283 19 14.5 19H6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Revenue (MTD)</p>
+                        <h2 class="stat-value" id="totalRevenue">$0</h2>
+                        <p class="stat-change positive">+24% this month</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #ED64A6 0%, #F687B3 100%);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M22 12H18L15 21L9 3L6 12H2" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Completion Rate</p>
+                        <h2 class="stat-value" id="completionRate">0%</h2>
+                        <p class="stat-change positive">+5% this month</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Enrollments</h3>
+                        <a href="#enrollments" class="link-button">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentEnrollments" class="activity-list">
+                            <p class="empty-state">No recent enrollments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Program Distribution</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="programDistribution" class="program-stats">
+                            <div class="program-stat-item">
+                                <div class="program-stat-label">
+                                    <span class="program-dot" style="background: #6B46C1;"></span>
+                                    <span>Leadership</span>
+                                </div>
+                                <span class="program-stat-value" id="leadershipCount">0</span>
+                            </div>
+                            <div class="program-stat-item">
+                                <div class="program-stat-label">
+                                    <span class="program-dot" style="background: #D4AF37;"></span>
+                                    <span>Investor Ready</span>
+                                </div>
+                                <span class="program-stat-value" id="investorCount">0</span>
+                            </div>
+                            <div class="program-stat-item">
+                                <div class="program-stat-label">
+                                    <span class="program-dot" style="background: #ED64A6;"></span>
+                                    <span>Speaker</span>
+                                </div>
+                                <span class="program-stat-value" id="speakerCount">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learners Page -->
+        <div id="learners-page" class="page">
+            <header class="page-header">
+                <div>
+                    <h1 class="page-title">Learners</h1>
+                    <p class="page-subtitle">Manage all learner profiles</p>
+                </div>
+                <button class="btn-primary" id="addLearnerBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Add Learner
+                </button>
+            </header>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="search-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <input type="text" id="searchLearners" placeholder="Search learners...">
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Enrollments</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="learnersTableBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">No learners found. Add your first learner to get started.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enrollments Page -->
+        <div id="enrollments-page" class="page">
+            <header class="page-header">
+                <div>
+                    <h1 class="page-title">Enrollments</h1>
+                    <p class="page-subtitle">Track program enrollments and progress</p>
+                </div>
+                <button class="btn-primary" id="addEnrollmentBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    New Enrollment
+                </button>
+            </header>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="search-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <input type="text" id="searchEnrollments" placeholder="Search enrollments...">
+                    </div>
+                    <select id="filterProgram" class="filter-select">
+                        <option value="">All Programs</option>
+                        <option value="leadership">Leadership</option>
+                        <option value="investor">Investor Ready</option>
+                        <option value="speaker">Speaker</option>
+                    </select>
+                </div>
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Learner</th>
+                                    <th>Program</th>
+                                    <th>Start Date</th>
+                                    <th>Progress</th>
+                                    <th>Payment Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="enrollmentsTableBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">No enrollments found. Create your first enrollment to get started.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div id="reports-page" class="page">
+            <header class="page-header">
+                <div>
+                    <h1 class="page-title">Reports & Analytics</h1>
+                    <p class="page-subtitle">Insights and performance metrics</p>
+                </div>
+                <button class="btn-secondary" id="exportReportBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15M7 10L12 15M12 15L17 10M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Export Report
+                </button>
+            </header>
+
+            <div class="reports-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Enrollment Trends</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="enrollmentChart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Revenue by Program</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="revenueByProgram" class="revenue-breakdown"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal-overlay"></div>
+
+    <script src="data-store.js"></script>
+    <script src="learner-manager.js"></script>
+    <script src="enrollment-manager.js"></script>
+    <script src="payment-tracker.js"></script>
+    <script src="reports.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
